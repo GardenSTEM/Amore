@@ -308,8 +308,19 @@ function mostrarNotificacion(mensaje) {
 }
 
 window.buyNow = (nombre, detalle, precio) => {
-    const mensaje = `*NUEVO PEDIDO DE ARREGLO* \n\nHola, feliz día, me interesa este arreglo:\n\n▪️ *Producto:* ${nombre}\n▫️ Detalle: ${detalle}\n▫️ Cantidad: ${modalQty}\n▫️ Precio unitario: ${precio}\n\n¿Tienen disponibilidad?`;
-    window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`, '_blank');
+    closeAmoreModal();
+    const precioLimpio = precio.toString().replace(/[^0-9.,]/g, '').replace(',', '.');
+    const precioNumerico = parseFloat(precioLimpio) || 0;
+    abrirFormularioCompra({
+        tipo: 'directa',
+        producto: {
+            nombre: nombre,
+            marca: detalle,
+            precio: precioNumerico,
+            cantidad: modalQty,
+            tipo: 'producto'
+        }
+    });
 };
 
 function iniciarScrollRevealCatalogo() {

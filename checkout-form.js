@@ -54,7 +54,7 @@ window.abrirFormularioCompra = function(contexto) {
             nombre: contexto.producto.nombre,
             marca: contexto.producto.marca,
             precio: contexto.producto.precio,
-            cantidad: 1,
+            cantidad: contexto.producto.cantidad || 1,
             imagen: contexto.producto.imagen,
             tipo: contexto.producto.tipo
         }];
