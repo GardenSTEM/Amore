@@ -23,7 +23,7 @@ body {
     padding: 0;
 }
 
-/* ===== Animaciones de entrada ===== */
+/* Animaciones de entrada */
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -51,7 +51,7 @@ body {
     }
 }
 
-/* ===== HEADER ===== */
+/* HEADER */
 .main-header {
     background-color: var(--rosa-nav);
     padding: 0;
@@ -135,7 +135,7 @@ body {
     opacity: 0.4;
 }
 
-/* ===== NAVEGACIÓN ÍNDICE (DESKTOP) ===== */
+/* NAVEGACIÓN ÍNDICE (DESKTOP) */
 .nav-indice {
     display: flex;
     align-items: center;
@@ -232,7 +232,7 @@ html {
     font-family: var(--fuente-limpia);
 }
 
-/* ===== INFO CAROUSEL ===== */
+/* INFO CAROUSEL */
 .info-carousel-container {
     background-color: #ffffff;
     padding: 15px 0;
@@ -290,7 +290,7 @@ html {
     color: var(--gris-info);
 }
 
-/* ===== CATEGORIES ===== */
+/* CATEGORIES */
 .categories {
     padding: 60px 10%;
     display: flex;
@@ -403,7 +403,7 @@ html {
     box-shadow: var(--shadow-hover);
 }
 
-/* ===== BEST SELLERS ===== */
+/* BEST SELLERS */
 .best-sellers {
     padding-top: 100px;
     padding-bottom: 20px;
@@ -491,7 +491,7 @@ html {
     margin-left: 10px;
 }
 
-/* ==== ARREGLOS DE TIENDA ===== */
+/* ARREGLOS DE TIENDA */
 
 .arreglos-tienda {
     padding: 60px 10% 40px 70px;
@@ -611,7 +611,7 @@ html {
     margin: 0;
 }
 
-/* ===== CONDITIONS ===== */
+/* CONDITIONS */
 .Conditions {
     justify-content: space-around;
     align-items: center;
@@ -712,7 +712,7 @@ html {
     line-height: 1.4;
 }
 
-/* ===== UBICACIÓN ===== */
+/* UBICACIÓN */
 .location-section {
 padding: 80px 10%;
 background-color: #ffffff;
@@ -828,7 +828,7 @@ height: 100%;
 border: 0;
 }
 
-/* ===== FOOTER ===== */
+/* FOOTER */
 .footer-content {
     display: flex;
     justify-content: space-between;
@@ -861,7 +861,7 @@ border: 0;
     text-align: right;
 }
 
-/* ===== RESPONSIVE ===== */
+/* RESPONSIVE */
 @media (max-width: 768px) {
     * {
         box-sizing: border-box;
@@ -1217,7 +1217,7 @@ border: 0;
     }
 }
 
-/* ===== ANIMACIONES DE SCROLL (INDEX) ===== */
+/* ANIMACIONES DE SCROLL (INDEX) */
 /* Se activan por JS añadiendo .reveal / .reveal-children, así el contenido
    queda visible si JavaScript no está disponible. */
 .reveal {

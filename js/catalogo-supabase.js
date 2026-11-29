@@ -1,9 +1,7 @@
-// =============================================================
-//  AMOREBOX · CATÁLOGO DINÁMICO
-//  Renderiza las tarjetas desde Supabase y se mantiene al día en
-//  tiempo real (Realtime). Si Supabase no está configurado o falla,
-//  el HTML estático original sigue visible sin cambios.
-// =============================================================
+// AMOREBOX · CATÁLOGO DINÁMICO
+// Renderiza las tarjetas desde Supabase y se mantiene al día en
+// tiempo real (Realtime). Si Supabase no está configurado o falla,
+// el HTML estático original sigue visible sin cambios.
 
 document.addEventListener('DOMContentLoaded', async () => {
     const esIndex = !document.querySelector('.catalogo-grid');
@@ -30,7 +28,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             renderizarCatalogo(grid, await obtenerProductos(categoria, true));
         }
 
-        // ---- TIEMPO REAL: refrescar cuando el admin cambie algo ----
+        // TIEMPO REAL: refrescar cuando el admin cambie algo
         suscribirseAProductos(async () => {
             if (esIndex) {
                 await cargarSeccionesIndex();
@@ -71,7 +69,7 @@ function mostrarEstadoCatalogo(contenedor, mensaje) {
     contenedor.appendChild(estado);
 }
 
-/* ---------------------- PÁGINAS DE CATÁLOGO ----------------- */
+/* PÁGINAS DE CATÁLOGO */
 
 function renderizarCatalogo(grid, productos) {
     if (!grid) return;
@@ -109,7 +107,7 @@ function cardsReiniciar(grid) {
     cards.forEach(card => observer.observe(card));
 }
 
-/* ------------------------ INDEX ----------------------------- */
+/* INDEX */
 
 function renderizarIndex(productos) {
     const contenedor = document.querySelector('.products-grid');
@@ -148,7 +146,7 @@ function renderizarIndex(productos) {
     });
 }
 
-/* ------------------- ARREGLOS DE TIENDA (INDEX) ---------------- */
+/* ARREGLOS DE TIENDA (INDEX) */
 
 function renderizarArreglosTienda(productos) {
     const contenedor = document.querySelector('.tienda-filas');

@@ -1,9 +1,6 @@
-// =============================================================
-//  AMOREBOX · CONFIGURACIÓN DE SUPABASE
-//  ------------------------------------------------------------
-//  La vista previa local entrega estas credenciales desde .env mediante
-//  /supabase-config.js. La anon key es pública y también será visible en el navegador.
-// =============================================================
+// AMOREBOX · CONFIGURACIÓN DE SUPABASE
+// La vista previa local entrega estas credenciales desde .env mediante
+// /supabase-config.js. La anon key es pública y también será visible en el navegador.
 
 const SUPABASE_CONFIG = window.AMOREBOX_SUPABASE_CONFIG || {};
 const SUPABASE_URL = SUPABASE_CONFIG.url || '';

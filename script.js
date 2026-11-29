@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     inicializarNavegacionIndice();
     inicializarAnimacionesScroll();
 
-    // ===== MODAL PARA "LO MÁS VENDIDO" (.product-card) =====
+    // MODAL PARA "LO MÁS VENDIDO" (.product-card)
     const productosIndex = document.querySelectorAll('.product-card');
     productosIndex.forEach(card => {
         card.style.cursor = 'pointer';
@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // ===== MODAL PARA "ARREGLOS DE TIENDA" (.tienda-fila) =====
+    // MODAL PARA "ARREGLOS DE TIENDA" (.tienda-fila)
     const arreglosTienda = document.querySelectorAll('.tienda-fila');
     arreglosTienda.forEach(card => {
         card.style.cursor = 'pointer';
@@ -204,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 20000);
     }
 
-    // ===== NAVEGACIÓN ÍNDICE - MENÚ HAMBURGUESA =====
+    // NAVEGACIÓN ÍNDICE - MENÚ HAMBURGUESA
     function inicializarNavegacionIndice() {
         const menuToggle = document.getElementById('menu-toggle');
         const navIndice = document.getElementById('nav-indice');
@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
         resaltarSeccionActiva();
     }
 
-    // ===== ANIMACIONES DE SCROLL (REVELADO PROGRESIVO) =====
+    // ANIMACIONES DE SCROLL (REVELADO PROGRESIVO)
     function inicializarAnimacionesScroll() {
         const prefiereMenosMovimiento = window.matchMedia &&
             window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -1,12 +1,8 @@
-/* ============================================================
-   CHECKOUT FORM - AMORE BOX
-   ============================================================ */
+/* CHECKOUT FORM - AMORE BOX */
 
 const WHATSAPP_CHECKOUT = "584126691482";
 
-/* ============================================================
-   1. DETECCIÓN DE TIPOS DE PRODUCTOS
-   ============================================================ */
+/* 1. DETECCIÓN DE TIPOS DE PRODUCTOS */
 function clasificarProductos(lista) {
     const resultado = {
         catalogos: [],   // Arreglos de catálogo (más vendidos)
@@ -42,9 +38,7 @@ function clasificarProductos(lista) {
     return resultado;
 }
 
-/* ============================================================
-   2. FUNCIÓN PRINCIPAL - DETECTA CONTEXTO Y ABRE FORMULARIO
-   ============================================================ */
+/* 2. FUNCIÓN PRINCIPAL - DETECTA CONTEXTO Y ABRE FORMULARIO */
 window.abrirFormularioCompra = function(contexto) {
     let productos = [];
     
@@ -72,16 +66,14 @@ window.abrirFormularioCompra = function(contexto) {
     construirYMostrarFormulario(clasificacion, productos);
 };
 
-/* ============================================================
-   3. INYECCIÓN DE ESTILOS CSS
-   ============================================================ */
+/* 3. INYECCIÓN DE ESTILOS CSS */
 function inyectarEstilosCheckout() {
     if (document.getElementById('amore-checkout-styles')) return;
     
     const style = document.createElement('style');
     style.id = 'amore-checkout-styles';
     style.innerHTML = `
-        /* ===== OVERLAY ===== */
+        /* OVERLAY */
         #amore-checkout-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);
@@ -91,7 +83,7 @@ function inyectarEstilosCheckout() {
         }
         @keyframes amoreOverlayFade { from { opacity: 0; } to { opacity: 1; } }
         
-        /* ===== CONTENEDOR PRINCIPAL ===== */
+        /* CONTENEDOR PRINCIPAL */
         .amore-checkout-card {
             background: #fff; width: 100%; max-width: 500px;
             max-height: 90vh; overflow-y: auto;
@@ -108,7 +100,7 @@ function inyectarEstilosCheckout() {
         .amore-checkout-card::-webkit-scrollbar-track { background: #f5f5f5; }
         .amore-checkout-card::-webkit-scrollbar-thumb { background: #F3D4B9; border-radius: 3px; }
         
-        /* ===== HEADER DEL FORMULARIO ===== */
+        /* HEADER DEL FORMULARIO */
         .checkout-header {
             background: linear-gradient(135deg, #F3D4B9 0%, #f8bd79 100%);
             padding: 25px 25px 20px;
@@ -139,10 +131,10 @@ function inyectarEstilosCheckout() {
             background: #fff;
         }
         
-        /* ===== CUERPO DEL FORMULARIO ===== */
+        /* CUERPO DEL FORMULARIO */
         .checkout-body { padding: 20px 25px 25px; }
         
-        /* ===== SECCIONES ===== */
+        /* SECCIONES */
         .checkout-section {
             margin-bottom: 20px;
             padding-bottom: 18px;
@@ -159,7 +151,7 @@ function inyectarEstilosCheckout() {
             background: #9ad0AD; border-radius: 2px;
         }
         
-        /* ===== LISTA DE PRODUCTOS ===== */
+        /* LISTA DE PRODUCTOS */
         .checkout-products {
             background: rgba(243, 212, 185, 0.15);
             border-radius: 10px; padding: 12px;
@@ -189,7 +181,7 @@ function inyectarEstilosCheckout() {
             font-weight: 700; color: #5B4131; font-size: 1.1rem;
         }
         
-        /* ===== INPUTS ===== */
+        /* INPUTS */
         .checkout-input, .checkout-textarea, .checkout-select {
             width: 100%; padding: 12px 14px;
             border: 2px solid rgba(91,65,49,0.15);
@@ -218,8 +210,20 @@ function inyectarEstilosCheckout() {
         }
         .checkout-char-counter.warning { color: #e67e22; font-weight: 700; }
         .checkout-char-counter.error { color: #c0392b; font-weight: 700; }
+        .checkout-char-counter.valid { color: #27ae60; font-weight: 700; }
+        .checkout-input.campo-invalido, .checkout-textarea.campo-invalido {
+            border-color: #c0392b;
+            box-shadow: 0 0 0 3px rgba(192,57,43,0.12);
+        }
+        .checkout-input.campo-valido, .checkout-textarea.campo-valido {
+            border-color: #27ae60;
+            box-shadow: 0 0 0 3px rgba(39,174,96,0.12);
+        }
+        .checkout-radio-group.campo-invalido .checkout-radio-option {
+            border-color: #c0392b;
+        }
         
-        /* ===== RADIO BUTTONS PERSONALIZADOS ===== */
+        /* RADIO BUTTONS PERSONALIZADOS */
         .checkout-radio-group {
             display: flex; flex-direction: column; gap: 8px;
         }
@@ -245,7 +249,7 @@ function inyectarEstilosCheckout() {
             cursor: pointer;
         }
         
-        /* ===== BOTÓN GPS ===== */
+        /* BOTÓN GPS */
         .checkout-btn-gps {
             width: 100%; padding: 10px;
             background: #5B4131; color: #fff;
@@ -271,7 +275,7 @@ function inyectarEstilosCheckout() {
         .checkout-gps-status.success { color: #27ae60; font-weight: 700; }
         .checkout-gps-status.error { color: #c0392b; }
         
-        /* ===== BOTÓN ENVIAR ===== */
+        /* BOTÓN ENVIAR */
         .checkout-btn-submit {
             width: 100%; padding: 16px;
             background: #9ad0AD; color: #5B4131;
@@ -296,7 +300,7 @@ function inyectarEstilosCheckout() {
             box-shadow: 0 10px 25px rgba(154,208,173,0.4);
         }
         
-        /* ===== ALERTA ===== */
+        /* ALERTA */
         .checkout-alert {
             background: rgba(248,189,121,0.2);
             border-left: 3px solid #f8bd79;
@@ -305,7 +309,7 @@ function inyectarEstilosCheckout() {
             margin-bottom: 15px;
         }
         
-        /* ===== RESPONSIVE ===== */
+        /* RESPONSIVE */
         @media (max-width: 600px) {
             .amore-checkout-card { max-width: 100%; border-radius: 15px; }
             .checkout-header { padding: 20px 18px 15px; }
@@ -317,9 +321,7 @@ function inyectarEstilosCheckout() {
     document.head.appendChild(style);
 }
 
-/* ============================================================
-   4. CONSTRUCCIÓN DEL FORMULARIO
-   ============================================================ */
+/* 4. CONSTRUCCIÓN DEL FORMULARIO */
 function construirYMostrarFormulario(clasificacion, productosOriginales) {
     const overlay = document.createElement('div');
     overlay.id = 'amore-checkout-overlay';
@@ -333,7 +335,7 @@ function construirYMostrarFormulario(clasificacion, productosOriginales) {
     
     let formularioHTML = '';
     
-    // ===== SECCIÓN 1: DATOS DEL CLIENTE =====
+    // SECCIÓN 1: DATOS DEL CLIENTE
     formularioHTML += `
         <div class="checkout-section">
             <h3 class="checkout-section-title">Tus datos</h3>
@@ -343,7 +345,7 @@ function construirYMostrarFormulario(clasificacion, productosOriginales) {
         </div>
     `;
     
-    // ===== SECCIÓN 2: PRODUCTOS =====
+    // SECCIÓN 2: PRODUCTOS
     formularioHTML += `
         <div class="checkout-section">
             <h3 class="checkout-section-title">Tu pedido</h3>
@@ -353,19 +355,19 @@ function construirYMostrarFormulario(clasificacion, productosOriginales) {
     // Mostrar productos agrupados por tipo si es mixto
     if (esMixto) {
         if (tieneCatalogo) {
-            formularioHTML += `<div style="font-size:0.75rem; color:#828282; text-transform:uppercase; margin-bottom:4px; font-weight:700;">🌸 Arreglos del catálogo</div>`;
+            formularioHTML += `<div style="font-size:0.75rem; color:#828282; text-transform:uppercase; margin-bottom:4px; font-weight:700;">Arreglos del catálogo</div>`;
             clasificacion.catalogos.forEach(p => {
                 formularioHTML += productoItemHTML(p);
             });
         }
         if (tieneTienda) {
-            formularioHTML += `<div style="font-size:0.75rem; color:#828282; text-transform:uppercase; margin:8px 0 4px; font-weight:700;">🏪 Arreglos de tienda</div>`;
+            formularioHTML += `<div style="font-size:0.75rem; color:#828282; text-transform:uppercase; margin:8px 0 4px; font-weight:700;">Arreglos de tienda</div>`;
             clasificacion.tiendas.forEach(p => {
                 formularioHTML += productoItemHTML(p);
             });
         }
         if (tieneCarteras) {
-            formularioHTML += `<div style="font-size:0.75rem; color:#828282; text-transform:uppercase; margin:8px 0 4px; font-weight:700;">👜 Carteras</div>`;
+            formularioHTML += `<div style="font-size:0.75rem; color:#828282; text-transform:uppercase; margin:8px 0 4px; font-weight:700;">Carteras</div>`;
             clasificacion.carteras.forEach(p => {
                 formularioHTML += productoItemHTML(p);
             });
@@ -386,7 +388,7 @@ function construirYMostrarFormulario(clasificacion, productosOriginales) {
         </div>
     `;
     
-    // ===== SECCIÓN 3: DEDICATORIAS =====
+    // SECCIÓN 3: DEDICATORIAS
     // Caso 1: Solo arreglos de catálogo → 1 dedicatoria de 200 palabras
     if (tieneCatalogo && !tieneTienda && !esMixto) {
         formularioHTML += dedicatoriaHTML('catalogo', 200);
@@ -449,7 +451,7 @@ function construirYMostrarFormulario(clasificacion, productosOriginales) {
     }
     // Solo carteras: sin dedicatoria (no se agrega nada)
     
-    // ===== SECCIÓN 4: MÉTODO DE PAGO =====
+    // SECCIÓN 4: MÉTODO DE PAGO
     formularioHTML += `
         <div class="checkout-section">
             <h3 class="checkout-section-title">Método de pago *</h3>
@@ -470,7 +472,7 @@ function construirYMostrarFormulario(clasificacion, productosOriginales) {
         </div>
     `;
     
-    // ===== SECCIÓN 5: FECHA Y HORA =====
+    // SECCIÓN 5: FECHA Y HORA
     const fechaMinima = obtenerFechaMinima();
     formularioHTML += `
         <div class="checkout-section">
@@ -480,7 +482,7 @@ function construirYMostrarFormulario(clasificacion, productosOriginales) {
         </div>
     `;
     
-    // ===== SECCIÓN 6: TIPO DE ENTREGA =====
+    // SECCIÓN 6: TIPO DE ENTREGA
     // Solo carteras → solo retiro en tienda
     if (tieneCarteras && !tieneCatalogo && !tieneTienda) {
         formularioHTML += `
@@ -498,7 +500,7 @@ function construirYMostrarFormulario(clasificacion, productosOriginales) {
             <div class="checkout-section">
                 <h3 class="checkout-section-title">Retiro en tienda</h3>
                 <div class="checkout-alert">
-                    📍 Este arreglo se retira en nuestra tienda física: <strong>Sambil Paraguaná, Local L-13</strong>
+                    Este arreglo se retira en nuestra tienda física: <strong>Sambil Paraguaná, Local L-13</strong>
                 </div>
             </div>
         `;
@@ -512,7 +514,7 @@ function construirYMostrarFormulario(clasificacion, productosOriginales) {
         formularioHTML += seccionEntregaHTML();
     }
     
-    // ===== BOTÓN ENVIAR =====
+    // BOTÓN ENVIAR
     formularioHTML += `
         <button type="button" class="checkout-btn-submit" onclick="enviarPedidoWhatsApp()">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -522,7 +524,7 @@ function construirYMostrarFormulario(clasificacion, productosOriginales) {
         </button>
     `;
     
-    // ===== ENSAMBLAR CARD =====
+    // ENSAMBLAR CARD
     const tituloHeader = esMixto ? 'Finalizar Pedido Mixto' : 
                          (tieneCatalogo ? 'Finalizar Compra' : 
                           (tieneTienda ? 'Retiro en Tienda' : 'Finalizar Compra'));
@@ -549,9 +551,7 @@ function construirYMostrarFormulario(clasificacion, productosOriginales) {
     inicializarRadioListeners();
 }
 
-/* ============================================================
-   5. FUNCIONES AUXILIARES DE HTML
-   ============================================================ */
+/* 5. FUNCIONES AUXILIARES DE HTML */
 function productoItemHTML(p) {
     return `
         <div class="checkout-product-item">
@@ -613,9 +613,7 @@ function seccionEntregaHTML() {
     `;
 }
 
-/* ============================================================
-   6. FUNCIONES DE INTERACCIÓN
-   ============================================================ */
+/* 6. FUNCIONES DE INTERACCIÓN */
 function inicializarRadioListeners() {
     document.querySelectorAll('.checkout-radio-option input[type="radio"]').forEach(radio => {
         radio.addEventListener('change', function() {
@@ -626,6 +624,24 @@ function inicializarRadioListeners() {
             this.closest('.checkout-radio-option').classList.add('selected');
         });
     });
+
+    document.querySelectorAll('#amore-checkout-form .checkout-input, #amore-checkout-form .checkout-textarea').forEach(campo => {
+        campo.addEventListener('input', () => limpiarValidez(campo));
+    });
+    document.querySelectorAll('#amore-checkout-form input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', () => limpiarValidez(radio.closest('.checkout-radio-group')));
+    });
+}
+
+/* Marca un campo u opción en rojo (inválido) o verde (válido). */
+function marcarValidez(elemento, valido) {
+    if (!elemento) return;
+    elemento.classList.remove('campo-invalido', 'campo-valido');
+    elemento.classList.add(valido ? 'campo-valido' : 'campo-invalido');
+}
+
+function limpiarValidez(elemento) {
+    if (elemento) elemento.classList.remove('campo-invalido', 'campo-valido');
 }
 
 window.toggleDedicatoriaTienda = function() {
@@ -660,18 +676,16 @@ window.contarPalabras = function(textarea, max, counterId) {
     const counter = document.getElementById(counterId);
     if (counter) {
         counter.textContent = `${palabras} / ${max} palabras`;
-        counter.classList.remove('warning', 'error');
+        counter.classList.remove('warning', 'error', 'valid');
         if (palabras > max) {
             counter.classList.add('error');
-        } else if (palabras >= max * 0.9) {
-            counter.classList.add('warning');
+        } else if (palabras > 0) {
+            counter.classList.add('valid');
         }
     }
 };
 
-/* ============================================================
-   7. GPS
-   ============================================================ */
+/* 7. GPS */
 window.obtenerGPS = function() {
     const status = document.getElementById('chk-gps-status');
     const btn = document.querySelector('.checkout-btn-gps');
@@ -692,28 +706,26 @@ window.obtenerGPS = function() {
             const lat = position.coords.latitude.toFixed(6);
             const lng = position.coords.longitude.toFixed(6);
             window.gpsCoords = { lat, lng };
-            status.innerHTML = `✅ Ubicación obtenida <a href="https://maps.google.com/?q=${lat},${lng}" target="_blank" style="color:#27ae60; text-decoration:underline;">Ver en mapa</a>`;
+            status.innerHTML = `Ubicación obtenida <a href="https://maps.google.com/?q=${lat},${lng}" target="_blank" style="color:#27ae60; text-decoration:underline;">Ver en mapa</a>`;
             status.className = 'checkout-gps-status success';
-            btn.innerHTML = '🔄 Actualizar ubicación';
+            btn.innerHTML = 'Actualizar ubicación';
             btn.disabled = false;
         },
         (error) => {
-            let msg = '❌ No se pudo obtener la ubicación. ';
+            let msg = 'No se pudo obtener la ubicación. ';
             if (error.code === 1) msg += 'Permiso denegado.';
             else if (error.code === 2) msg += 'Ubicación no disponible.';
             else if (error.code === 3) msg += 'Tiempo de espera agotado.';
             status.textContent = msg;
             status.className = 'checkout-gps-status error';
-            btn.innerHTML = '📍 Reintentar obtener GPS';
+            btn.innerHTML = 'Reintentar obtener GPS';
             btn.disabled = false;
         },
         { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
     );
 };
 
-/* ============================================================
-   8. CERRAR CHECKOUT
-   ============================================================ */
+/* 8. CERRAR CHECKOUT */
 window.cerrarCheckout = function() {
     const overlay = document.getElementById('amore-checkout-overlay');
     if (overlay) {
@@ -725,16 +737,18 @@ window.cerrarCheckout = function() {
     }
 };
 
-/* ============================================================
-   9. VALIDACIÓN Y ENVÍO DEL PEDIDO
-   ============================================================ */
+/* 9. VALIDACIÓN Y ENVÍO DEL PEDIDO */
 window.enviarPedidoWhatsApp = function() {
     // Obtener datos del formulario
     const nombre = document.getElementById('chk-nombre')?.value.trim();
     const pago = document.querySelector('input[name="chk-pago"]:checked')?.value;
     const fecha = document.getElementById('chk-fecha')?.value;
     
-    // Validaciones básicas
+    // Validaciones básicas: en verde los campos válidos y en rojo los inválidos
+    marcarValidez(document.getElementById('chk-nombre'), !!nombre);
+    marcarValidez(document.querySelector('input[name="chk-pago"]')?.closest('.checkout-radio-group'), !!pago);
+    marcarValidez(document.getElementById('chk-fecha'), !!fecha);
+
     if (!nombre) { alert('Por favor ingresa tu nombre'); return; }
     if (!pago) { alert('Por favor selecciona un método de pago'); return; }
     if (!fecha) { alert('Por favor selecciona fecha y hora de entrega'); return; }
@@ -748,7 +762,9 @@ window.enviarPedidoWhatsApp = function() {
     if (entregaRadio) {
         tipoEntrega = entregaRadio.value;
         if (tipoEntrega === 'delivery') {
-            direccion = document.getElementById('chk-direccion')?.value.trim();
+            const direccionInput = document.getElementById('chk-direccion');
+            direccion = direccionInput?.value.trim();
+            marcarValidez(direccionInput, !!direccion);
             if (!direccion) { alert('Por favor ingresa la dirección de entrega'); return; }
             if (window.gpsCoords) {
                 gpsLink = `https://maps.google.com/?q=${window.gpsCoords.lat},${window.gpsCoords.lng}`;
@@ -812,71 +828,60 @@ window.enviarPedidoWhatsApp = function() {
     cerrarCheckout();
 };
 
-/* ============================================================
-   10. CONSTRUIR MENSAJE WHATSAPP
-   ============================================================ */
+/* 10. CONSTRUIR MENSAJE WHATSAPP */
 function construirMensajeWhatsApp(datos) {
-    const carrito = JSON.parse(localStorage.getItem('amore_carrito')) || [];
-    const clasificacion = clasificarProductos(carrito);
-    
-    // Si el carrito está vacío, usar el contexto actual (compra directa)
-    // Detectamos si hay productos en el overlay actual
-    const productosEnForm = document.querySelectorAll('.checkout-product-item');
-    
-    let mensaje = `✨ *NUEVO PEDIDO AMORE BOX* ✨\n\n`;
-    mensaje += ` *Cliente:* ${datos.nombre}\n\n`;
-    
-    // ===== PRODUCTOS =====
-    mensaje += ` *PRODUCTOS:*\n`;
-    
-    // Re-construir productos desde el DOM del formulario
-    productosEnForm.forEach(item => {
+    const bloques = [];
+
+    bloques.push('*NUEVO PEDIDO AMORE BOX*');
+    bloques.push(`*Cliente:* ${datos.nombre}`);
+
+    // PRODUCTOS
+    let productos = '*PRODUCTOS:*';
+    document.querySelectorAll('.checkout-product-item').forEach(item => {
         const nombre = item.querySelector('.checkout-product-name')?.textContent || '';
         const qty = item.querySelector('.checkout-product-qty')?.textContent || '';
         const precio = item.querySelector('.checkout-product-price')?.textContent || '';
-        mensaje += `  • ${nombre} ${qty} - ${precio}\n`;
+        productos += `\n• ${nombre} ${qty} - ${precio}`;
     });
-    
-    // Total
+
     const totalRow = document.querySelector('.checkout-total-row span:last-child');
     if (totalRow) {
-        mensaje += `\n *TOTAL: ${totalRow.textContent}*\n`;
+        productos += `\n\n*TOTAL: ${totalRow.textContent}*`;
     }
-    
-    // ===== DEDICATORIAS =====
+    bloques.push(productos);
+
+    // DEDICATORIAS
     if (datos.dedicatoriaCatalogo) {
-        mensaje += `\n *DEDICATORIA (Arreglo de catálogo):*\n"${datos.dedicatoriaCatalogo}"\n`;
+        bloques.push(`*DEDICATORIA (Arreglo de catálogo):*\n"${datos.dedicatoriaCatalogo}"`);
     }
     if (datos.dedicatoriaTienda) {
-        mensaje += `\n *DEDICATORIA (Arreglo de tienda):*\n"${datos.dedicatoriaTienda}"\n`;
+        bloques.push(`*DEDICATORIA (Arreglo de tienda):*\n"${datos.dedicatoriaTienda}"`);
     }
-    
-    // ===== PAGO =====
-    mensaje += `\n *Método de pago:* ${datos.pago}\n`;
-    
-    // ===== FECHA =====
-    const fechaFormateada = formatearFecha(datos.fecha);
-    mensaje += ` *Fecha y hora:* ${fechaFormateada}\n`;
-    
-    // ===== ENTREGA =====
+
+    // PAGO
+    bloques.push(`*Método de pago:* ${datos.pago}`);
+
+    // FECHA
+    bloques.push(`*Fecha y hora:* ${formatearFecha(datos.fecha)}`);
+
+    // ENTREGA
     if (datos.tipoEntrega === 'tienda') {
-        mensaje += `\n *Retiro en tienda:* Sambil Paraguaná, Local L-13\n`;
+        bloques.push('*Retiro en tienda:* Sambil Paraguaná, Local L-13');
     } else {
-        mensaje += `\n *Delivery*\n`;
-        mensaje += ` *Dirección:* ${datos.direccion}\n`;
+        let entrega = '*Delivery*';
+        entrega += `\n*Dirección:* ${datos.direccion}`;
         if (datos.gpsLink) {
-            mensaje += ` *GPS:* ${datos.gpsLink}\n`;
+            entrega += `\n*GPS:* ${datos.gpsLink}`;
         }
+        bloques.push(entrega);
     }
-    
-    mensaje += `\n¡Gracias! 🌸`;
-    
-    return mensaje;
+
+    bloques.push('¡Gracias!');
+
+    return bloques.join('\n\n');
 }
 
-/* ============================================================
-   11. UTILIDADES
-   ============================================================ */
+/* 11. UTILIDADES */
 function formatearPrecioCheckout(num) {
     return num.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }

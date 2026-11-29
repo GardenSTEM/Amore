@@ -1,6 +1,6 @@
 
 
-/* ===== Identidad visual Amorebox (idéntica a la tienda) ===== */
+/* Identidad visual Amorebox (idéntica a la tienda) */
 :root {
 --marron-amore: #5B4131;
 --gris-info: #828282;
@@ -23,10 +23,10 @@ background: var(--rosa-nav);
 color: var(--marron-amore);
 min-height: 100vh;
 }
-/* ===== VISTAS ===== */
+/* VISTAS */
 .vista { display: none; }
 .vista.visible { display: block; }
-/* ===== LOGIN ===== */
+/* LOGIN */
 #vista-login { min-height: 100vh; padding: 90px 20px 40px; }
 #vista-login.visible { display: flex; align-items: center; justify-content: center; }
 .login-card {
@@ -78,7 +78,7 @@ padding: 8px 12px;
 font-size: 0.85rem;
 margin: 10px 0;
 }
-/* ===== BOTONES ===== */
+/* BOTONES */
 .btn {
 border: none;
 border-radius: 10px;
@@ -107,7 +107,7 @@ border: 1.5px solid var(--rosa-boton);
 .btn-chico { padding: 6px 12px; font-size: 0.8rem; border-radius: 8px; }
 .btn-block { width: 100%; margin-top: 18px; }
 .btn[disabled] { opacity: 0.6; cursor: not-allowed; transform: none; }
-/* ===== HEADER ADMIN ===== */
+/* HEADER ADMIN */
 .admin-header {
 background: #fff;
 border-bottom: 1px solid rgba(91, 65, 49, 0.1);
@@ -141,9 +141,9 @@ flex-shrink: 0;
 .admin-brand h1 { font-family: var(--fuente-elegante); font-size: 1.25rem; }
 .admin-brand p { color: var(--gris-info); font-size: 0.78rem; }
 .admin-actions { display: flex; gap: 10px; }
-/* ===== MAIN ===== */
+/* MAIN */
 .admin-main { max-width: 1200px; margin: 25px auto 60px; padding: 0 20px; }
-/* ===== STATS ===== */
+/* STATS */
 .stats-grid {
 display: grid;
 grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -161,7 +161,7 @@ transition: var(--transition);
 .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
 .stat-num { display: block; font-family: var(--fuente-elegante); font-weight: 700; font-size: 1.7rem; color: var(--marron-amore); }
 .stat-label { color: var(--gris-info); font-size: 0.8rem; }
-/* ===== TOOLBAR ===== */
+/* TOOLBAR */
 .toolbar {
 display: flex;
 align-items: center;
@@ -187,7 +187,7 @@ transition: var(--transition);
 .chip.activo { background: var(--rosa-boton); }
 .toolbar .btn-nuevo-espacio { margin-left: auto; }
 #btn-nuevo { margin-left: auto; }
-/* ===== TABLA ===== */
+/* TABLA */
 .tabla-wrap {
 background: #fff;
 border-radius: 15px;
@@ -244,7 +244,7 @@ text-transform: uppercase;
 .destacado-estrella { color: var(--rosa-hover); font-size: 1.1rem; }
 .destacado-no { color: rgba(91, 65, 49, 0.2); font-size: 1.1rem; }
 .acciones { display: flex; gap: 6px; }
-/* ===== MODALES ===== */
+/* MODALES */
 .modal-overlay {
 position: fixed; inset: 0;
 background: rgba(0, 0, 0, 0.55);
@@ -292,7 +292,7 @@ cursor: pointer;
 transition: var(--transition);
 }
 .modal-cerrar:hover { background: var(--rosa-hover); transform: rotate(90deg); }
-/* ===== FORMULARIO ===== */
+/* FORMULARIO */
 #form-producto { padding: 20px 22px; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .form-campo label {
@@ -320,7 +320,7 @@ max-width: 240px;
 .form-pie { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 .borrar-body { padding: 22px; font-size: 0.95rem; line-height: 1.5; }
 .borrar-body .form-pie { justify-content: flex-end; }
-/* ===== TOAST ===== */
+/* TOAST */
 .toast {
 position: fixed;
 bottom: 25px;
@@ -342,9 +342,7 @@ from { opacity: 0; transform: translateY(30px); }
 to { opacity: 1; transform: translateY(0); }
 }
 
-/* =============================================================
-PESTAÑAS PRODUCTOS / PEDIDOS  ·  Amorebox
-============================================================= */
+/* PESTAÑAS PRODUCTOS / PEDIDOS  ·  Amorebox */
 .admin-tabs {
 display: flex;
 gap: 8px;
@@ -385,7 +383,7 @@ border-radius: 10px;
 line-height: 20px;
 text-align: center;
 }
-/* ---- Vista de pedidos ---- */
+/* Vista de pedidos */
 .pedidos-toolbar {
 display: flex;
 justify-content: space-between;
@@ -444,9 +442,7 @@ color: var(--gris-info, #828282);
 font-family: var(--fuente-limpia, 'Lato', sans-serif);
 }
 
-/* =============================================================
-🔧 RESPONSIVE MÓVIL - PANEL ADMIN
-============================================================= */
+/* 🔧 RESPONSIVE MÓVIL - PANEL ADMIN */
 @media screen and (max-width: 768px) {
 /* Header móvil */
 .admin-header-inner {

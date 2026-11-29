@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // ✅ CAMBIO: Ahora abre el formulario de checkout inteligente
+    // CAMBIO: Ahora abre el formulario de checkout inteligente
     function asignarEventoCompra() {
         if (checkoutBtn) {
             checkoutBtn.onclick = () => {

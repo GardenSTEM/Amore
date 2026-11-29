@@ -1,8 +1,7 @@
-/* =============================================================
-   AMOREBOX · PÁGINAS DE ERROR (404 / 500)
+/* AMOREBOX · PÁGINAS DE ERROR (404 / 500)
    Estilos compartidos, independientes de styles.css para que las
    páginas de error carguen rápido y no dependan del resto del sitio.
-   ============================================================= */
+*/
 
 :root {
     --marron-amore: #5B4131;
@@ -33,7 +32,7 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* ===== CABECERA ===== */
+/* CABECERA */
 .site-header {
     position: sticky;
     top: 0;
@@ -85,7 +84,7 @@ body {
     color: #c98b5e;
 }
 
-/* ===== CONTENIDO ===== */
+/* CONTENIDO */
 .error-main {
     position: relative;
     flex: 1;
@@ -151,7 +150,7 @@ body {
     color: #6b5a4c;
 }
 
-/* ===== BOTONES ===== */
+/* BOTONES */
 .error-actions {
     display: flex;
     flex-wrap: wrap;
@@ -219,7 +218,7 @@ body {
     font-weight: 700;
 }
 
-/* ===== PIE ===== */
+/* PIE */
 .site-footer {
     background-color: #fff;
     border-top: 1px solid rgba(91, 65, 49, 0.1);
@@ -249,7 +248,7 @@ body {
     color: var(--gris-info);
 }
 
-/* ===== RESPONSIVE ===== */
+/* RESPONSIVE */
 @media (max-width: 640px) {
     .header-links {
         display: none;

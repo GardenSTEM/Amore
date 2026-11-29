@@ -1,10 +1,8 @@
-// =============================================================
-//  AMOREBOX · API DE DATOS (CRUD completo sobre Supabase)
-//  Funciones compartidas por las páginas públicas y el panel admin.
-//  Requiere js/supabase-config.js (variable global _sb).
-// =============================================================
+// AMOREBOX · API DE DATOS (CRUD completo sobre Supabase)
+// Funciones compartidas por las páginas públicas y el panel admin.
+// Requiere js/supabase-config.js (variable global _sb).
 
-/* ------------------------- LECTURA ------------------------- */
+/* LECTURA */
 
 // Devuelve todos los productos. categoria: 'cartera' | 'arreglo' | null (todos)
 // excluirTienda: true deja fuera los arreglos marcados como «de tienda», que
@@ -46,7 +44,7 @@ async function obtenerArreglosTienda(limite = 12) {
     return data || [];
 }
 
-/* ------------------------- CREAR ------------------------- */
+/* CREAR */
 
 async function crearProducto(producto) {
     const { data, error } = await _sb.from('productos').insert([producto]).select().single();
@@ -54,7 +52,7 @@ async function crearProducto(producto) {
     return data;
 }
 
-/* ------------------------ ACTUALIZAR ---------------------- */
+/* ACTUALIZAR */
 
 async function actualizarProducto(id, cambios) {
     const { data, error } = await _sb.from('productos').update(cambios).eq('id', id).select().single();
@@ -62,7 +60,7 @@ async function actualizarProducto(id, cambios) {
     return data;
 }
 
-/* ------------------------- BORRAR ------------------------- */
+/* BORRAR */
 
 async function eliminarProducto(id) {
     const { error } = await _sb.from('productos').delete().eq('id', id);
@@ -70,7 +68,7 @@ async function eliminarProducto(id) {
     return true;
 }
 
-/* ------------------------ CLOUDINARY ---------------------- */
+/* CLOUDINARY */
 
 // Vercel limita el cuerpo de las funciones a ~4,5 MB.
 const MAX_IMAGEN_BYTES = 4 * 1024 * 1024;
@@ -113,7 +111,7 @@ async function subirImagen(file, productoId) {
     return result.url;
 }
 
-/* ------------------------ AUTENTICACIÓN -------------------- */
+/* AUTENTICACIÓN */
 
 async function iniciarSesionAdmin(email, password) {
     const { data, error } = await _sb.auth.signInWithPassword({ email, password });
@@ -132,7 +130,7 @@ async function sesionActual() {
     return data.session;
 }
 
-/* --------------------------- REALTIME ---------------------- */
+/* REALTIME */
 
 // Suscripción a cambios de la tabla productos (catálogo siempre al día).
 // onCambios(recibidos, insertados, actualizados, eliminados) se llama en cada evento.
@@ -149,7 +147,7 @@ function suscribirseAProductos(onCambios) {
         .subscribe();
 }
 
-/* ------------------------- PEDIDOS ------------------------- */
+/* PEDIDOS */
 
 // Convierte un precio formateado ('', '$1.250,50', '50.00') a número.
 // Soporta el formato es-VE (punto = miles, coma = decimales) y el simple.
@@ -162,18 +160,16 @@ function precioANumero(valor) {
     return isNaN(n) ? 0 : n;
 }
 
-// =============================================================
-//  REGISTRO DE PEDIDOS — FUNCIÓN CENTRAL DE LA TIENDA
-//  TODOS los flujos de compra (bolsa, "Comprar Ahora" del index
-//  y de los catálogos) deben pasar por aquí ANTES de abrir
-//  WhatsApp. Nunca lanza ni bloquea la venta: si Supabase no
-//  responde, devuelve false y el WhatsApp abre igual.
+// REGISTRO DE PEDIDOS — FUNCIÓN CENTRAL DE LA TIENDA
+// TODOS los flujos de compra (bolsa, "Comprar Ahora" del index
+// y de los catálogos) deben pasar por aquí ANTES de abrir
+// WhatsApp. Nunca lanza ni bloquea la venta: si Supabase no
+// responde, devuelve false y el WhatsApp abre igual.
 //
-//  items: [{ nombre, cantidad, precio }] · precio puede venir
-//  formateado ('', '$50') — se normaliza solo.
-//  origen: 'bolsa' | 'directo'
-//  Devuelve true si el pedido quedó guardado en el panel.
-// =============================================================
+// items: [{ nombre, cantidad, precio }] · precio puede venir
+// formateado ('', '$50') — se normaliza solo.
+// origen: 'bolsa' | 'directo'
+// Devuelve true si el pedido quedó guardado en el panel.
 async function registrarPedidoDesdeTienda(items, total, origen = 'web') {
     try {
         // Cliente SIEMPRE anónimo: el registro funciona incluso si el dueño
@@ -253,7 +249,7 @@ function suscribirseAPedidos(onPedidoNuevo) {
         .subscribe();
 }
 
-/* ------------------------- UTILIDADES ---------------------- */
+/* UTILIDADES */
 
 // Formatea el precio: null/'' → '' ; número → "$XX" o "$XX.XX" si tiene decimales
 function formatearPrecioAmore(precio) {
@@ -263,7 +259,7 @@ function formatearPrecioAmore(precio) {
     return Number.isInteger(num) ? `$${num}` : `$${num.toFixed(2)}`;
 }
 
-/* --------------------------- STOCK ------------------------- */
+/* STOCK */
 
 // ¿Hay stock disponible? (stock null o undefined se trata como disponible)
 function hayStock(p) {

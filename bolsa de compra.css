@@ -17,7 +17,7 @@
     box-sizing: border-box;
 }
 
-/* ===== Animaciones ===== */
+/* Animaciones */
 @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
@@ -41,7 +41,7 @@ body {
     max-width: 100vw;
 }
 
-/* ===== HEADER ===== */
+/* HEADER */
 .main-header {
     background-color: #ffffff;
     padding: 20px;
@@ -175,7 +175,7 @@ body {
     font-weight: 700;
 }
 
-/* ===== QUANTITY SELECTOR ===== */
+/* QUANTITY SELECTOR */
 .quantity-selector {
     display: flex;
     align-items: center;
@@ -224,7 +224,7 @@ body {
     margin: 0;
 }
 
-/* ===== REMOVE BUTTON ===== */
+/* REMOVE BUTTON */
 .btn-remove {
     background: none;
     border: none;
@@ -251,7 +251,7 @@ body {
     color: var(--negro-precio);
 }
 
-/* ===== CART TOTAL ===== */
+/* CART TOTAL */
 .cart-total {
     display: flex;
     grid-template-columns: 1fr;
@@ -284,7 +284,7 @@ body {
     margin: 5px 0 0 0;
 }
 
-/* ===== PRIMARY BUTTON ===== */
+/* PRIMARY BUTTON */
 .btn-primary {
     width: 100%;
     max-width: 400px;
@@ -329,7 +329,7 @@ body {
     box-shadow: 0 12px 20px rgba(154, 208, 173, 0.3);
 }
 
-/* ===== RESPONSIVE ===== */
+/* RESPONSIVE */
 @media screen and (max-width: 768px) {
     .main-header {
         padding: 10px 5px;

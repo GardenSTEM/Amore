@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// --- FUNCIÓN PARA DAR FORMATO DE MILES ---
+// FUNCIÓN PARA DAR FORMATO DE MILES
 const formatearPrecio = (num) => {
     return num.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 };
@@ -63,7 +63,7 @@ function manejarErrorImagen(img, rutaOriginal) {
     }
 }
 
-// --- FUNCIÓN PARA ORDENAR POR PRECIO ---
+// FUNCIÓN PARA ORDENAR POR PRECIO
 window.sortByPrice = function(order) {
     const grid = document.querySelector('.catalogo-grid');
     if (!grid) return;
@@ -107,7 +107,7 @@ window.sortByPrice = function(order) {
     });
 };
 
-// --- FUNCIÓN DEL MODAL DE PRODUCTO ---
+// FUNCIÓN DEL MODAL DE PRODUCTO
 let modalQty = 1;
 
 window.openModal = function(nombre, detalle, precio, imagen) {

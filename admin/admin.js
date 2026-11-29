@@ -1,7 +1,5 @@
-// =============================================================
-//  AMOREBOX · PANEL DE ADMINISTRACIÓN
-//  Autenticación + CRUD completo sobre la tabla `productos`.
-// =============================================================
+// AMOREBOX · PANEL DE ADMINISTRACIÓN
+// Autenticación + CRUD completo sobre la tabla `productos`.
 
 let productos = [];
 let productoABorrar = null;
@@ -10,7 +8,7 @@ let terminoBusqueda = '';
 let pedidos = [];
 let canalPedidos = null;
 
-/* ==================== IMÁGENES ==================== */
+/* IMÁGENES */
 
 // El panel se sirve en /admin (sin barra final), así que una ruta relativa
 // como 'Carteras/...' se resolvería contra la raíz del dominio y fallaría.
@@ -24,7 +22,7 @@ function urlImagenPanel(ruta) {
     return '/' + v.replace(/^\.\//, '');                               // 'Carteras/x.jpg' → '/Carteras/x.jpg'
 }
 
-/* ==================== ARRANQUE ==================== */
+/* ARRANQUE */
 
 document.addEventListener('DOMContentLoaded', async () => {
     if (typeof _sb === 'undefined') {
@@ -55,7 +53,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 });
 
-/* ==================== AUTENTICACIÓN ==================== */
+/* AUTENTICACIÓN */
 
 function mostrarLogin() {
     document.getElementById('vista-dashboard').classList.remove('visible');
@@ -71,7 +69,7 @@ function mostrarDashboard(email) {
     iniciarRealtimePedidos();
 }
 
-/* ------------------ LÍMITE DE INTENTOS DE ACCESO ------------------ */
+/* LÍMITE DE INTENTOS DE ACCESO */
 // Bloqueo progresivo tras varios fallos seguidos. Se guarda en localStorage
 // para que recargar la página no reinicie el contador.
 // Es una defensa de interfaz: el límite real de peticiones lo aplica
@@ -216,7 +214,7 @@ async function manejarLogout() {
     try { await cerrarSesionAdmin(); } catch (e) { mostrarLogin(); }
 }
 
-/* ==================== CARGA Y RENDER ==================== */
+/* CARGA Y RENDER */
 
 async function cargarProductos() {
     try {
@@ -225,7 +223,7 @@ async function cargarProductos() {
         renderizarStats();
     } catch (err) {
         console.error(err);
-        toast('❌ Error cargando el inventario: ' + err.message, 4000);
+        toast('Error cargando el inventario: ' + err.message, 4000);
     }
 }
 
@@ -297,7 +295,7 @@ function renderizarStats() {
     document.getElementById('stat-valor').textContent = '$' + valor.toLocaleString('es-VE', { maximumFractionDigits: 0 });
 }
 
-/* ==================== CRUD ==================== */
+/* CRUD */
 
 function abrirFormNuevo() {
     document.getElementById('modal-form-titulo').textContent = 'Nuevo producto';
@@ -376,14 +374,14 @@ async function manejarGuardarProducto(e) {
             const actual = productos.find(p => p.id === id);
             producto.imagen_url = file ? await subirImagen(file, id) : actual?.imagen_url || '';
             await actualizarProducto(id, producto);
-            toast('✅ Producto actualizado');
+            toast('Producto actualizado');
         } else {
             const creado = await crearProducto({ ...producto, imagen_url: '' });
             if (file) {
                 const url = await subirImagen(file, creado.id);
                 await actualizarProducto(creado.id, { imagen_url: url });
             }
-            toast('✅ Producto creado');
+            toast('Producto creado');
         }
         cerrarModal('modal-form');
         await cargarProductos();
@@ -396,7 +394,7 @@ async function manejarGuardarProducto(e) {
     }
 }
 
-/* ==================== BORRADO CON CONFIRMACIÓN ==================== */
+/* BORRADO CON CONFIRMACIÓN */
 
 function pedirConfirmarBorrado(id) {
     const p = productos.find(x => x.id === id);
@@ -413,11 +411,11 @@ async function confirmarBorrado() {
     btn.textContent = 'Eliminando...';
     try {
         await eliminarProducto(productoABorrar.id);
-        toast('🗑️ Producto eliminado');
+        toast('Producto eliminado');
         cerrarModal('modal-borrar');
         await cargarProductos();
     } catch (err) {
-        toast('❌ Error al eliminar: ' + err.message, 4000);
+        toast('Error al eliminar: ' + err.message, 4000);
     } finally {
         btn.disabled = false;
         btn.textContent = 'Sí, eliminar';
@@ -425,7 +423,7 @@ async function confirmarBorrado() {
     }
 }
 
-/* ==================== MODALES / UI ==================== */
+/* MODALES / UI */
 
 function abrirModal(id) {
     document.getElementById(id).hidden = false;
@@ -452,7 +450,7 @@ function escapeHtml(str) {
         .replaceAll("'", '&#39;');
 }
 
-/* ==================== EVENTOS ==================== */
+/* EVENTOS */
 
 function vincularEventos() {
     document.getElementById('form-login').addEventListener('submit', manejarLogin);
@@ -501,7 +499,7 @@ function vincularEventos() {
     });
 }
 
-/* ==================== PEDIDOS ==================== */
+/* PEDIDOS */
 
 function cambiarPestana(pestana) {
     const esProductos = pestana === 'productos';
@@ -519,10 +517,10 @@ async function cargarPedidos() {
         renderizarPedidos();
         actualizarBadgePedidos();
     } catch (err) {
-        // Código 42P01 = la tabla no existe todavía (falta ejecutar pedidos.sql)
+        // Código 42P01: la tabla no existe todavía (falta ejecutar pedidos.sql)
         const esTablaFaltante = (err.code === '42P01') || /does not exist/i.test(err.message || '');
         body.innerHTML = `<tr><td colspan="4" class="pedidos-vacio">${esTablaFaltante
-            ? '📦 Aún no existe la tabla de pedidos.<br>Ejecuta <strong>supabase/pedidos.sql</strong> en el SQL Editor de Supabase (una sola vez).'
+            ? 'Aún no existe la tabla de pedidos.<br>Ejecuta <strong>supabase/pedidos.sql</strong> en el SQL Editor de Supabase (una sola vez).'
             : 'No se pudieron cargar los pedidos: ' + escapeHtml(err.message || '')}</td></tr>`;
     }
 }
@@ -578,7 +576,7 @@ window.avanzarEstadoPedido = async (id) => {
         renderizarPedidos();
         actualizarBadgePedidos();
     } catch (err) {
-        toast('❌ No se pudo cambiar el estado: ' + (err.message || ''), 3500);
+        toast('No se pudo cambiar el estado: ' + (err.message || ''), 3500);
     }
 };
 
@@ -591,7 +589,7 @@ function iniciarRealtimePedidos() {
         pedidos.unshift(nuevo);
         renderizarPedidos();
         actualizarBadgePedidos();
-        toast('🔔 ¡Pedido nuevo! $' + Number(nuevo.total || 0).toLocaleString('es-VE'), 4000);
+        toast('¡Pedido nuevo! $' + Number(nuevo.total || 0).toLocaleString('es-VE'), 4000);
     });
     // Respaldo: reconsulta la base cada 30s por si el canal en tiempo real
     // no llega (pestaña dormida, realtime desactivado, etc.). Garantiza que

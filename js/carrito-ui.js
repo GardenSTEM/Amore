@@ -1,9 +1,7 @@
-// =============================================================
-//  AMOREBOX · CARRITO UI (badge + toast de confirmación)
-//  Requerido en las 4 páginas públicas. Debe cargarse ANTES de
-//  los scripts de página (script.js, catalogo *.js, bolsa).
-//  La clave del carrito es 'amore_carrito' (igual que siempre).
-// =============================================================
+// AMOREBOX · CARRITO UI (badge + toast de confirmación)
+// Requerido en las 4 páginas públicas. Debe cargarse ANTES de
+// los scripts de página (script.js, catalogo *.js, bolsa).
+// La clave del carrito es 'amore_carrito' (igual que siempre).
 
 (function () {
     // Estilos del badge y del toast, inyectados una sola vez
@@ -12,7 +10,7 @@
         const style = document.createElement('style');
         style.id = 'amore-carrito-ui-style';
         style.innerHTML = `
-            /* ---------- BADGE DEL CARRITO ---------- */
+            /* BADGE DEL CARRITO */
             .cart-icon { position: relative; }
             .cart-count-badge {
                 position: absolute;
@@ -43,7 +41,7 @@
             }
             .cart-count-badge.amore-pop { animation: amoreBadgePop 0.35s ease; }
 
-            /* ---------- TOAST DE CONFIRMACIÓN ---------- */
+            /* TOAST DE CONFIRMACIÓN */
             #amore-toast {
                 position: fixed;
                 bottom: 28px;

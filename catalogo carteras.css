@@ -22,7 +22,7 @@ html {
     box-sizing: border-box;
 }
 
-/* ===== Animaciones de entrada ===== */
+/* Animaciones de entrada */
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -64,7 +64,7 @@ body {
     max-width: 100vw;
 }
 
-/* ===== HEADER ===== */
+/* HEADER */
 .main-header {
     background-color: var(--rosa-nav);
     padding: 0;
@@ -145,7 +145,7 @@ body {
     opacity: 0.4;
 }
 
-/* ===== INFO CAROUSEL ===== */
+/* INFO CAROUSEL */
 .info-carousel-container {
     background-color: #ffffff;
     padding: 15px 0;
@@ -203,7 +203,7 @@ body {
     color: var(--gris-info);
 }
 
-/* ===== FILTERS CONTAINER ===== */
+/* FILTERS CONTAINER */
 .filters-container {
     width: 250px;
     position: sticky;
@@ -268,7 +268,7 @@ body {
     box-shadow: var(--shadow-soft);
 }
 
-/* ===== DROPDOWN ===== */
+/* DROPDOWN */
 .dropdown-content {
     display: none;
     flex-direction: column;
@@ -318,7 +318,7 @@ body {
     margin-bottom: 20px;
 }
 
-/* ===== MAIN CONTAINER ===== */
+/* MAIN CONTAINER */
 .main-container {
     display: flex;
     align-items: flex-start;
@@ -344,7 +344,7 @@ body {
     animation: fadeInUp 0.6s ease both;
 }
 
-/* ===== CATALOG GRID ===== */
+/* CATALOG GRID */
 .catalogo-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -423,7 +423,7 @@ body {
     color: #f8bd79;
 }
 
-/* ===== FOOTER ===== */
+/* FOOTER */
 .footer-content {
     display: flex;
     justify-content: space-between;
@@ -456,7 +456,7 @@ body {
     text-align: right;
 }
 
-/* ===== RESPONSIVE ===== */
+/* RESPONSIVE */
 @media screen and (max-width: 768px) {
     * {
         box-sizing: border-box;
