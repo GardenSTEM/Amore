@@ -436,11 +436,11 @@ function construirYMostrarFormulario(clasificacion, productosOriginales) {
                         </label>
                     </div>
                     <div id="chk-dedicatoria-tienda-mix-container" style="display:none; margin-top:12px;">
-                        <label class="checkout-label" for="chk-nota-tienda-mix">Mensaje (máx. 100 palabras)</label>
+                        <label class="checkout-label" for="chk-nota-tienda-mix">Mensaje (máx. 15 palabras)</label>
                         <textarea id="chk-nota-tienda-mix" class="checkout-textarea"
                                   placeholder="Escribe tu mensaje..."
-                                  oninput="contarPalabras(this, 100, 'counter-tienda-mix')"></textarea>
-                        <div id="counter-tienda-mix" class="checkout-char-counter">0 / 100 palabras</div>
+                                  oninput="contarPalabras(this, 15, 'counter-tienda-mix')"></textarea>
+                        <div id="counter-tienda-mix" class="checkout-char-counter">0 / 15 palabras</div>
                     </div>
                 </div>
             `;
@@ -776,8 +776,8 @@ window.enviarPedidoWhatsApp = function() {
         const notaTienda = document.getElementById('chk-nota-tienda');
         if (notaTienda) {
             const palabras = notaTienda.value.trim().split(/\s+/).filter(w => w.length > 0).length;
-            if (palabras > 100) {
-                alert('La dedicatoria no puede exceder 100 palabras');
+            if (palabras > 15) {
+                alert('La dedicatoria no puede exceder 15 palabras');
                 return;
             }
             dedicatoriaTienda = notaTienda.value.trim();
@@ -790,8 +790,8 @@ window.enviarPedidoWhatsApp = function() {
         const notaTiendaMix = document.getElementById('chk-nota-tienda-mix');
         if (notaTiendaMix) {
             const palabras = notaTiendaMix.value.trim().split(/\s+/).filter(w => w.length > 0).length;
-            if (palabras > 100) {
-                alert('La dedicatoria del arreglo de tienda no puede exceder 100 palabras');
+            if (palabras > 15) {
+                alert('La dedicatoria del arreglo de tienda no puede exceder 15 palabras');
                 return;
             }
             dedicatoriaTienda = notaTiendaMix.value.trim();
