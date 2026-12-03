@@ -69,9 +69,12 @@ window.sortByPrice = function(order) {
 };
 
 window.filterByBrand = function(brand) {
+    const normalizada = (brand || '').trim();
+    // Sin marca (o "all" / "todas") se muestran todas las carteras.
+    const verTodas = normalizada === '' || normalizada === 'all' || normalizada.toLowerCase() === 'todas';
     const cards = document.querySelectorAll('.product-card');
     cards.forEach((card, i) => {
-        const mostrar = (brand === 'all' || card.getAttribute('data-brand') === brand);
+        const mostrar = (verTodas || card.getAttribute('data-brand') === normalizada);
         if (mostrar) {
             card.style.display = "block";
             card.style.opacity = "0";
