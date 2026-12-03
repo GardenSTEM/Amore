@@ -305,6 +305,7 @@ margin-bottom: 5px;
 }
 .span-2 { grid-column: span 2; }
 .form-help { color: var(--gris-info); font-size: 0.75rem; margin-top: 5px; }
+.form-help-error { color: var(--rojo-peligro); font-weight: 700; }
 .imagen-fila { display: flex; gap: 10px; flex-wrap: wrap; }
 .imagen-fila input[type="text"] { flex: 1; min-width: 200px; }
 .imagen-fila input[type="file"] {

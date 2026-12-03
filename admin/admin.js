@@ -22,6 +22,124 @@ function urlImagenPanel(ruta) {
     return '/' + v.replace(/^\.\//, '');                               // 'Carteras/x.jpg' → '/Carteras/x.jpg'
 }
 
+/* SELECCIÓN Y CONVERSIÓN DE IMÁGENES */
+// El panel solo acepta imágenes. Al elegir un archivo JPG/PNG se convierte
+// a WebP en el navegador, antes de subirlo, para que el catálogo reciba
+// siempre un archivo liviano en formato WebP.
+
+const IMAGEN_MAX_BYTES = 4 * 1024 * 1024;                 // mismo límite que el servidor
+const EXTENSIONES_IMAGEN = /(\.jpe?g|\.png|\.webp)$/i;
+const TIPOS_IMAGEN = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+
+let imagenSeleccionada = null;   // File ya lista (convertida a WebP) o null
+let convirtiendoImagen = false;
+let seleccionImagen = 0;         // descarta conversiones que quedaron atrás
+
+function esImagenValida(file) {
+    const tipo = (file.type || '').toLowerCase();
+    if (TIPOS_IMAGEN.includes(tipo)) return true;
+    // Algunos navegadores/SO no informan el tipo; se valida por extensión.
+    return !tipo && EXTENSIONES_IMAGEN.test(file.name || '');
+}
+
+function nombreWebp(nombre) {
+    const base = String(nombre || '').replace(/\.[^./\\]+$/, '').trim() || 'imagen';
+    return `${base}.webp`;
+}
+
+function tamanoLegible(bytes) {
+    if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+
+function cargarImagenHtml(file) {
+    return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('No se pudo leer la imagen seleccionada.')); };
+        img.src = url;
+    });
+}
+
+// Dibuja la imagen en un canvas y la exporta como WebP.
+async function convertirAWebp(file) {
+    if (file.type === 'image/webp') return file;
+
+    const fuente = await cargarImagenHtml(file);
+    const ancho = fuente.naturalWidth || fuente.width;
+    const alto = fuente.naturalHeight || fuente.height;
+    if (!ancho || !alto) throw new Error('La imagen no tiene un tamaño válido.');
+
+    const canvas = document.createElement('canvas');
+    canvas.width = ancho;
+    canvas.height = alto;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('El navegador no puede procesar la imagen.');
+    ctx.drawImage(fuente, 0, 0, ancho, alto);
+
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', 0.9));
+    if (!blob) throw new Error('El navegador no pudo convertir la imagen a WebP.');
+
+    return new File([blob], nombreWebp(file.name), { type: 'image/webp', lastModified: Date.now() });
+}
+
+function mostrarEstadoImagen(texto, esError = false) {
+    const estado = document.getElementById('p-imagen-estado');
+    if (!estado) return;
+    estado.textContent = texto;
+    estado.classList.toggle('form-help-error', !!esError);
+}
+
+async function manejarSeleccionImagen(e) {
+    const input = e.target;
+    const file = input.files && input.files[0];
+    const token = ++seleccionImagen;
+
+    imagenSeleccionada = null;
+    convirtiendoImagen = false;
+
+    if (!file) {
+        mostrarEstadoImagen('Solo imágenes (JPG, PNG o WebP). Las JPG/PNG se convierten a WebP automáticamente.');
+        return;
+    }
+
+    if (!esImagenValida(file)) {
+        input.value = '';
+        mostrarEstadoImagen('Archivo no permitido. Solo se aceptan imágenes JPG, PNG o WebP.', true);
+        toast('Solo se permiten archivos de imagen.', 3500);
+        return;
+    }
+
+    convirtiendoImagen = true;
+    mostrarEstadoImagen('Convirtiendo a WebP…');
+
+    try {
+        const webp = await convertirAWebp(file);
+        if (token !== seleccionImagen) return;          // el usuario eligió otro archivo
+        if (webp.size > IMAGEN_MAX_BYTES) {
+            throw new Error(`La imagen pesa ${tamanoLegible(webp.size)} y el máximo es 4 MB.`);
+        }
+        imagenSeleccionada = webp;
+        mostrarEstadoImagen(`${webp.name} · ${tamanoLegible(webp.size)} · listo en WebP`);
+    } catch (err) {
+        if (token !== seleccionImagen) return;
+        input.value = '';
+        mostrarEstadoImagen(err.message || 'No se pudo convertir la imagen a WebP.', true);
+    } finally {
+        if (token === seleccionImagen) convirtiendoImagen = false;
+    }
+}
+
+function reiniciarImagenSeleccionada() {
+    seleccionImagen += 1;          // invalida conversiones en curso
+    imagenSeleccionada = null;
+    convirtiendoImagen = false;
+    const input = document.getElementById('p-imagen-file');
+    if (input) input.value = '';
+    mostrarEstadoImagen('Solo imágenes (JPG, PNG o WebP). Las JPG/PNG se convierten a WebP automáticamente.');
+}
+
 /* ARRANQUE */
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -302,7 +420,7 @@ function abrirFormNuevo() {
     document.getElementById('form-producto').reset();
     document.getElementById('p-id').value = '';
     document.getElementById('p-stock').value = '1';
-    document.getElementById('p-imagen-file').value = '';
+    reiniciarImagenSeleccionada();
     document.getElementById('p-destacado').checked = false;
     document.getElementById('p-en-tienda').checked = false;
     actualizarCheckboxTienda();
@@ -322,7 +440,7 @@ function abrirFormEditar(id) {
     document.getElementById('p-marca').value = p.marca || '';
     document.getElementById('p-precio').value = p.precio ?? '';
     document.getElementById('p-stock').value = p.stock;
-    document.getElementById('p-imagen-file').value = '';
+    reiniciarImagenSeleccionada();
     document.getElementById('p-destacado').checked = !!p.destacado;
     document.getElementById('p-en-tienda').checked = !!p.en_tienda;
     actualizarCheckboxTienda();
@@ -364,11 +482,24 @@ async function manejarGuardarProducto(e) {
         return;
     }
 
+    const inputImagen = document.getElementById('p-imagen-file');
+    if (convirtiendoImagen) {
+        error.textContent = 'Espera un momento: la imagen se está convirtiendo a WebP.';
+        error.hidden = false;
+        return;
+    }
+    // Si hay un archivo elegido pero su conversión falló o no se completó, no se guarda a ciegas.
+    if (!imagenSeleccionada && inputImagen.files && inputImagen.files[0]) {
+        error.textContent = 'La imagen seleccionada no es válida. Vuelve a elegirla.';
+        error.hidden = false;
+        return;
+    }
+
     btn.disabled = true;
     btn.textContent = 'Guardando...';
 
     try {
-        const file = document.getElementById('p-imagen-file').files[0];
+        const file = imagenSeleccionada;
 
         if (esEdicion) {
             const actual = productos.find(p => p.id === id);
@@ -383,6 +514,7 @@ async function manejarGuardarProducto(e) {
             }
             toast('Producto creado');
         }
+        reiniciarImagenSeleccionada();
         cerrarModal('modal-form');
         await cargarProductos();
     } catch (err) {
@@ -458,6 +590,7 @@ function vincularEventos() {
     document.getElementById('btn-nuevo').addEventListener('click', abrirFormNuevo);
     document.getElementById('form-producto').addEventListener('submit', manejarGuardarProducto);
     document.getElementById('p-categoria').addEventListener('change', actualizarCheckboxTienda);
+    document.getElementById('p-imagen-file').addEventListener('change', manejarSeleccionImagen);
     document.getElementById('btn-confirmar-borrar').addEventListener('click', confirmarBorrado);
 
     document.getElementById('buscador').addEventListener('input', (e) => {
