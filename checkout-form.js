@@ -393,7 +393,7 @@ function construirYMostrarFormulario(clasificacion, productosOriginales) {
     if (tieneCatalogo && !tieneTienda && !esMixto) {
         formularioHTML += dedicatoriaHTML('catalogo', 200);
     }
-    // Caso 2: Solo arreglos de tienda → pregunta si quiere dedicatoria (100 palabras)
+    // Caso 2: Solo arreglos de tienda → pregunta si quiere dedicatoria (20 palabras exactas)
     else if (tieneTienda && !tieneCatalogo && !esMixto) {
         formularioHTML += `
             <div class="checkout-section">
@@ -409,11 +409,11 @@ function construirYMostrarFormulario(clasificacion, productosOriginales) {
                     </label>
                 </div>
                 <div id="chk-dedicatoria-tienda-container" style="display:none; margin-top:12px;">
-                    <label class="checkout-label" for="chk-nota-tienda">Mensaje para la tarjeta (máx. 100 palabras)</label>
+                    <label class="checkout-label" for="chk-nota-tienda">Mensaje para la tarjeta (20 palabras)</label>
                     <textarea id="chk-nota-tienda" class="checkout-textarea" 
-                              placeholder="Escribe tu mensaje con cariño..."
-                              oninput="contarPalabras(this, 100, 'counter-tienda')"></textarea>
-                    <div id="counter-tienda" class="checkout-char-counter">0 / 100 palabras</div>
+                              placeholder="Escribe tu mensaje con cariño (20 palabras)..."
+                              oninput="contarPalabras(this, 20, 'counter-tienda', 20)"></textarea>
+                    <div id="counter-tienda" class="checkout-char-counter">0 / 20 palabras</div>
                 </div>
             </div>
         `;
@@ -438,11 +438,11 @@ function construirYMostrarFormulario(clasificacion, productosOriginales) {
                         </label>
                     </div>
                     <div id="chk-dedicatoria-tienda-mix-container" style="display:none; margin-top:12px;">
-                        <label class="checkout-label" for="chk-nota-tienda-mix">Mensaje (máx. 15 palabras)</label>
+                        <label class="checkout-label" for="chk-nota-tienda-mix">Mensaje (20 palabras)</label>
                         <textarea id="chk-nota-tienda-mix" class="checkout-textarea"
-                                  placeholder="Escribe tu mensaje..."
-                                  oninput="contarPalabras(this, 15, 'counter-tienda-mix')"></textarea>
-                        <div id="counter-tienda-mix" class="checkout-char-counter">0 / 15 palabras</div>
+                                  placeholder="Escribe tu mensaje (20 palabras)..."
+                                  oninput="contarPalabras(this, 20, 'counter-tienda-mix', 20)"></textarea>
+                        <div id="counter-tienda-mix" class="checkout-char-counter">0 / 20 palabras</div>
                     </div>
                 </div>
             `;
@@ -670,16 +670,16 @@ window.toggleEntrega = function() {
     }
 };
 
-window.contarPalabras = function(textarea, max, counterId) {
+window.contarPalabras = function(textarea, max, counterId, min) {
     const texto = textarea.value.trim();
     const palabras = texto === '' ? 0 : texto.split(/\s+/).filter(w => w.length > 0).length;
     const counter = document.getElementById(counterId);
     if (counter) {
         counter.textContent = `${palabras} / ${max} palabras`;
         counter.classList.remove('warning', 'error', 'valid');
-        if (palabras > max) {
+        if (palabras > max || (min && palabras > 0 && palabras < min)) {
             counter.classList.add('error');
-        } else if (palabras > 0) {
+        } else if (palabras >= (min || 1)) {
             counter.classList.add('valid');
         }
     }
@@ -792,8 +792,8 @@ window.enviarPedidoWhatsApp = function() {
         const notaTienda = document.getElementById('chk-nota-tienda');
         if (notaTienda) {
             const palabras = notaTienda.value.trim().split(/\s+/).filter(w => w.length > 0).length;
-            if (palabras > 15) {
-                alert('La dedicatoria no puede exceder 15 palabras');
+            if (palabras !== 20) {
+                alert('La dedicatoria debe tener exactamente 20 palabras');
                 return;
             }
             dedicatoriaTienda = notaTienda.value.trim();
@@ -806,8 +806,8 @@ window.enviarPedidoWhatsApp = function() {
         const notaTiendaMix = document.getElementById('chk-nota-tienda-mix');
         if (notaTiendaMix) {
             const palabras = notaTiendaMix.value.trim().split(/\s+/).filter(w => w.length > 0).length;
-            if (palabras > 15) {
-                alert('La dedicatoria del arreglo de tienda no puede exceder 15 palabras');
+            if (palabras !== 20) {
+                alert('La dedicatoria del arreglo de tienda debe tener exactamente 20 palabras');
                 return;
             }
             dedicatoriaTienda = notaTiendaMix.value.trim();
