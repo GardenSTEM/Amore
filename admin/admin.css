@@ -71,6 +71,11 @@ box-shadow: 0 0 0 3px rgba(248, 189, 121, 0.2);
 }
 .login-pass-wrap { position: relative; }
 .login-pass-wrap input { padding-right: 44px; }
+/* Oculta el ojo nativo del navegador en el campo de contraseña */
+#login-pass::-ms-reveal,
+#login-pass::-ms-clear,
+#login-pass::-webkit-credentials-auto-fill-button,
+#login-pass::-webkit-textfield-decoration-container { display: none !important; }
 .btn-toggle-pass {
 position: absolute;
 right: 6px;
