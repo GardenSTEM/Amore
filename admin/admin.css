@@ -69,6 +69,29 @@ outline: none;
 border-color: var(--rosa-hover);
 box-shadow: 0 0 0 3px rgba(248, 189, 121, 0.2);
 }
+.login-pass-wrap { position: relative; }
+.login-pass-wrap input { padding-right: 44px; }
+.btn-toggle-pass {
+position: absolute;
+right: 6px;
+top: 50%;
+transform: translateY(-50%);
+width: 34px;
+height: 34px;
+border: none;
+background: transparent;
+color: var(--gris-info);
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+border-radius: 6px;
+padding: 0;
+}
+.btn-toggle-pass:hover { color: var(--marron-amore); }
+.pass-ojo-off { display: none; }
+.login-pass-wrap.visible-pass .pass-ojo { display: none; }
+.login-pass-wrap.visible-pass .pass-ojo-off { display: block; }
 .login-error {
 background: rgba(192, 57, 43, 0.08);
 border: 1px solid rgba(192, 57, 43, 0.35);

@@ -269,6 +269,9 @@ function hayStock(p) {
 // Texto del estado de stock: { clase: 'agotado'|'ultimas'|'', texto }
 function estadoStock(p) {
     if (!hayStock(p)) return { clase: 'agotado', texto: 'Agotado' };
+    if (p.categoria === 'cartera' && Number(p.stock) === 1) {
+        return { clase: 'ultimas', texto: 'Única en existencia' };
+    }
     if (p.stock !== null && p.stock !== undefined && Number(p.stock) > 0 && Number(p.stock) <= 3) {
         return { clase: 'ultimas', texto: `¡Últimas ${p.stock}!` };
     }

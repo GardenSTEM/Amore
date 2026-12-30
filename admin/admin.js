@@ -151,6 +151,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     vincularEventos();
+    iniciarControlInactividad();
     aplicarBloqueoPendiente();
 
     // ¿Ya hay sesión activa? → dashboard directamente
@@ -174,6 +175,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 /* AUTENTICACIÓN */
 
 function mostrarLogin() {
+    sesionActiva = false;
     document.getElementById('vista-dashboard').classList.remove('visible');
     document.getElementById('vista-login').classList.add('visible');
 }
@@ -182,9 +184,75 @@ function mostrarDashboard(email) {
     document.getElementById('vista-login').classList.remove('visible');
     document.getElementById('vista-dashboard').classList.add('visible');
     document.getElementById('admin-email-sub').textContent = (email || 'Inventario y catálogo');
+    sesionActiva = true;
+    ultimaActividad = Date.now();
+    ocultoDesde = document.hidden ? Date.now() : null;
     cargarProductos();
     cargarPedidos();
     iniciarRealtimePedidos();
+}
+
+/* CIERRE DE SESIÓN AUTOMÁTICO */
+// Por inactividad con la página visible, por tiempo en segundo plano
+// y al salir hacia la tienda desde el panel.
+
+const INACTIVIDAD_MAX_MS = 15 * 60 * 1000;
+const SEGUNDO_PLANO_MAX_MS = 5 * 60 * 1000;
+const REVISION_INACTIVIDAD_MS = 10 * 1000;
+
+let sesionActiva = false;
+let ultimaActividad = Date.now();
+let ocultoDesde = null;
+let temporizadorInactividad = null;
+let cerrandoPorInactividad = false;
+
+function iniciarControlInactividad() {
+    const marcarActividad = () => {
+        if (!document.hidden) ultimaActividad = Date.now();
+    };
+    ['mousedown', 'mousemove', 'keydown', 'scroll', 'touchstart', 'click', 'input']
+        .forEach(ev => document.addEventListener(ev, marcarActividad, { passive: true }));
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            ocultoDesde = Date.now();
+        } else {
+            const tiempoOculto = ocultoDesde ? Date.now() - ocultoDesde : 0;
+            ocultoDesde = null;
+            if (sesionActiva && tiempoOculto >= SEGUNDO_PLANO_MAX_MS) {
+                cerrarSesionPorInactividad('Sesión cerrada: el panel estuvo en segundo plano demasiado tiempo.');
+            } else {
+                ultimaActividad = Date.now();
+            }
+        }
+    });
+
+    clearInterval(temporizadorInactividad);
+    temporizadorInactividad = setInterval(() => {
+        if (!sesionActiva) return;
+        const ahora = Date.now();
+        if (document.hidden) {
+            if (ocultoDesde && ahora - ocultoDesde >= SEGUNDO_PLANO_MAX_MS) {
+                cerrarSesionPorInactividad('Sesión cerrada: el panel estuvo en segundo plano demasiado tiempo.');
+            }
+        } else if (ahora - ultimaActividad >= INACTIVIDAD_MAX_MS) {
+            cerrarSesionPorInactividad('Sesión cerrada por inactividad.');
+        }
+    }, REVISION_INACTIVIDAD_MS);
+}
+
+async function cerrarSesionPorInactividad(mensaje) {
+    if (!sesionActiva || cerrandoPorInactividad) return;
+    cerrandoPorInactividad = true;
+    sesionActiva = false;
+    try { await cerrarSesionAdmin(); } catch (e) { /* se cierra la vista igual */ }
+    mostrarLogin();
+    const error = document.getElementById('login-error');
+    if (error && mensaje) {
+        error.textContent = mensaje;
+        error.hidden = false;
+    }
+    cerrandoPorInactividad = false;
 }
 
 /* LÍMITE DE INTENTOS DE ACCESO */
@@ -308,6 +376,9 @@ async function manejarLogin(e) {
         );
         reiniciarGuard();
         document.getElementById('login-pass').value = '';
+        document.getElementById('login-pass').type = 'password';
+        document.getElementById('login-pass-wrap').classList.remove('visible-pass');
+        document.getElementById('btn-toggle-pass').setAttribute('aria-label', 'Mostrar contraseña');
         // onAuthStateChange se encarga de mostrar el dashboard
     } catch (err) {
         const mensaje = String((err && err.message) || '');
@@ -370,8 +441,9 @@ function renderizarTabla() {
             ? `<img class="prod-thumb" src="${escapeHtml(urlImagenPanel(p.imagen_url))}" alt="" onerror="this.style.visibility='hidden'">`
             : '<div class="prod-thumb"></div>';
 
+        const esUnica = p.categoria === 'cartera' && Number(p.stock) === 1;
         const stockClass = p.stock === 0 ? 'stock-0' : (p.stock <= 3 ? 'stock-bajo' : '');
-        const stockTxt = `${p.stock} ${p.stock === 1 ? 'unidad' : 'unidades'}`;
+        const stockTxt = esUnica ? 'única en existencia' : `${p.stock} ${p.stock === 1 ? 'unidad' : 'unidades'}`;
 
         return `<tr>
             <td>
@@ -423,7 +495,9 @@ function abrirFormNuevo() {
     reiniciarImagenSeleccionada();
     document.getElementById('p-destacado').checked = false;
     document.getElementById('p-en-tienda').checked = false;
+    document.getElementById('p-unica').checked = false;
     actualizarCheckboxTienda();
+    actualizarCheckboxUnica();
     document.getElementById('form-error').hidden = true;
     abrirModal('modal-form');
 }
@@ -443,7 +517,9 @@ function abrirFormEditar(id) {
     reiniciarImagenSeleccionada();
     document.getElementById('p-destacado').checked = !!p.destacado;
     document.getElementById('p-en-tienda').checked = !!p.en_tienda;
+    document.getElementById('p-unica').checked = p.categoria === 'cartera' && Number(p.stock) === 1;
     actualizarCheckboxTienda();
+    actualizarCheckboxUnica();
     document.getElementById('form-error').hidden = true;
     abrirModal('modal-form');
 }
@@ -456,6 +532,21 @@ function actualizarCheckboxTienda() {
     if (!esArreglo) checkbox.checked = false;
 }
 
+// «Única en existencia» solo aplica a carteras: fija el stock en 1.
+function actualizarCheckboxUnica() {
+    const esCartera = document.getElementById('p-categoria').value === 'cartera';
+    const checkbox = document.getElementById('p-unica');
+    const inputStock = document.getElementById('p-stock');
+    checkbox.disabled = !esCartera;
+    if (!esCartera) checkbox.checked = false;
+    if (checkbox.checked) {
+        inputStock.value = '1';
+        inputStock.disabled = true;
+    } else {
+        inputStock.disabled = false;
+    }
+}
+
 async function manejarGuardarProducto(e) {
     e.preventDefault();
     const btn = document.getElementById('btn-guardar');
@@ -465,13 +556,16 @@ async function manejarGuardarProducto(e) {
     const id = document.getElementById('p-id').value;
     const esEdicion = !!id;
 
+    const categoria = document.getElementById('p-categoria').value;
+    const esUnica = categoria === 'cartera' && document.getElementById('p-unica').checked;
+
     const producto = {
-        categoria: document.getElementById('p-categoria').value,
+        categoria: categoria,
         nombre: document.getElementById('p-nombre').value.trim(),
         descripcion: document.getElementById('p-descripcion').value.trim(),
         marca: document.getElementById('p-marca').value.trim() || null,
         precio: document.getElementById('p-precio').value === '' ? null : Number(document.getElementById('p-precio').value),
-        stock: parseInt(document.getElementById('p-stock').value, 10) || 0,
+        stock: esUnica ? 1 : (parseInt(document.getElementById('p-stock').value, 10) || 0),
         destacado: document.getElementById('p-destacado').checked,
         en_tienda: document.getElementById('p-en-tienda').checked
     };
@@ -587,9 +681,34 @@ function escapeHtml(str) {
 function vincularEventos() {
     document.getElementById('form-login').addEventListener('submit', manejarLogin);
     document.getElementById('btn-cerrar-sesion').addEventListener('click', manejarLogout);
+
+    // Salir a la tienda desde el panel cierra la sesión automáticamente.
+    const enlaceTienda = document.querySelector('#vista-dashboard a[href="/"]');
+    if (enlaceTienda) {
+        enlaceTienda.addEventListener('click', async (e) => {
+            e.preventDefault();
+            cerrandoPorInactividad = true;
+            sesionActiva = false;
+            try { await cerrarSesionAdmin(); } catch (err) { /* navega igual */ }
+            window.location.href = '/'
+        });
+    }
     document.getElementById('btn-nuevo').addEventListener('click', abrirFormNuevo);
     document.getElementById('form-producto').addEventListener('submit', manejarGuardarProducto);
-    document.getElementById('p-categoria').addEventListener('change', actualizarCheckboxTienda);
+    document.getElementById('p-categoria').addEventListener('change', () => {
+        actualizarCheckboxTienda();
+        actualizarCheckboxUnica();
+    });
+    document.getElementById('p-unica').addEventListener('change', actualizarCheckboxUnica);
+    document.getElementById('btn-toggle-pass').addEventListener('click', () => {
+        const input = document.getElementById('login-pass');
+        const wrap = document.getElementById('login-pass-wrap');
+        const btn = document.getElementById('btn-toggle-pass');
+        const mostrar = input.type === 'password';
+        input.type = mostrar ? 'text' : 'password';
+        wrap.classList.toggle('visible-pass', mostrar);
+        btn.setAttribute('aria-label', mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña');
+    });
     document.getElementById('p-imagen-file').addEventListener('change', manejarSeleccionImagen);
     document.getElementById('btn-confirmar-borrar').addEventListener('click', confirmarBorrado);
 
